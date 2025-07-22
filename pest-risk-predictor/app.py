@@ -23,3 +23,23 @@ today = date.today()
 min_date = today - timedelta(days=365)
 
 # -----------------------------
+# User Inputs
+# -----------------------------
+district = st.selectbox(
+    "Select District",
+    sorted(le_district.classes_)
+)
+
+crop_stage = st.selectbox(
+    "Select Crop Stage",
+    sorted(le_stage.classes_)
+)
+
+selected_date = st.date_input(
+    "Select Date",
+    value=today,
+    min_value=min_date,
+    max_value=today
+)
+
+# -----------------------------
