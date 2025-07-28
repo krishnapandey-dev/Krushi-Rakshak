@@ -43,3 +43,25 @@ selected_date = st.date_input(
 )
 
 # -----------------------------
+# Prediction
+# -----------------------------
+if st.button("Predict Pest Risk"):
+    month = selected_date.month
+
+    d_code = le_district.transform([district])[0]
+    s_code = le_stage.transform([crop_stage])[0]
+
+    X_input = pd.DataFrame(
+        [[d_code, s_code, month]],
+        columns=["district", "crop_stage", "month"]
+    )
+
+    prediction = model.predict(X_input)[0]
+
+    risk_map = {
+        0: "LOW",
+        1: "MEDIUM",
+        2: "HIGH"
+    }
+
+    st.subheader(f"Pest Risk Level: {risk_map[prediction]}")
